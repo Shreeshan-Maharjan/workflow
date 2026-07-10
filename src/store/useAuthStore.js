@@ -5,14 +5,16 @@ export const useAuthStore = create((set) => ({
   user: null,
   loading: true,
 
-  setUser: (user) => set({ user, loading: false }),
-
-  signUp: async (email, password) => {
-    const { data, error } = await supabase.auth.signUp({ email, password })
-    if (error) throw error
-    set({ user: data.user })
-    return data
-  },
+  signUp: async (email, password, name) => {
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: { data: { name } },
+  })
+  if (error) throw error
+  set({ user: data.user })
+  return data
+  },  
 
   signIn: async (email, password) => {
     const { data, error } = await supabase.auth.signInWithPassword({ email, password })

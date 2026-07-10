@@ -1,27 +1,23 @@
-'use client'
-import { useEffect, useState } from 'react'
-import { supabase } from '@/lib/supabase'
+import Link from "next/link"
+import { Button } from "@/components/ui/button"
 
 export default function Home() {
-  const [status, setStatus] = useState('checking...')
-
-  useEffect(() => {
-    async function checkConnection() {
-      const { data, error } = await supabase.auth.getSession()
-      if (error) {
-        setStatus('❌ Error: ' + error.message)
-      } else {
-        setStatus('✅ Supabase connected!')
-      }
-      console.log('Session data:', data)
-    }
-    checkConnection()
-  }, [])
-
   return (
-    <main style={{ padding: '2rem' }}>
-      <h1>WorkFlow</h1>
-      <p>{status}</p>
-    </main>
+    <div className="flex min-h-screen flex-col items-center justify-center gap-6 p-6">
+      <div className="text-center space-y-2">
+        <h1 className="text-3xl font-bold">WorkFlow</h1>
+        <p className="text-muted-foreground">
+          Company management and workflow tracking system
+        </p>
+      </div>
+      <div className="flex gap-4">
+        <Button asChild>
+          <Link href="/login">Login</Link>
+        </Button>
+        <Button asChild variant="outline">
+          <Link href="/signup">Sign up</Link>
+        </Button>
+      </div>
+    </div>
   )
 }
